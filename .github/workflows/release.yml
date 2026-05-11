@@ -1,0 +1,24 @@
+name: Release
+
+# Go modules require no registry account — `go get` resolves directly
+# from tagged git refs at github.com/pdfsub/pdfsub-go-sdk. This
+# workflow just runs go vet + go test on every tag so a broken release
+# doesn't surface on pkg.go.dev.
+#
+# No untrusted-input interpolations.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: go vet ./...
+      - run: go test ./...
